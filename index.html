@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Docs Chinito">
+  <meta name="apple-mobile-web-app-title" content="El Chinito">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icons/favicon-32.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <title>Control Documentario · El Chinito</title>
+  <title>El Chinito · Plataforma Central</title>
   <style>
     html,body{margin:0;height:100%;background:#0B0B0D;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#F3F3F5}
     #app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0B0B0D}
@@ -54,7 +54,7 @@
     <div id="msg">Conectando…</div>
     <button onclick="location.reload()">REINTENTAR</button>
   </div>
-  <iframe id="app" title="Control Documentario" allow="clipboard-write; fullscreen; autoplay"></iframe>
+  <iframe id="app" title="Plataforma Central El Chinito" allow="camera; clipboard-write; fullscreen; autoplay"></iframe>
   <div id="permiso">
     <div class="ic">🔔</div>
     <div class="tx"><b>Alertas en este teléfono</b><span id="permTx">Reciba un aviso cuando un carné esté por vencer o venza, aunque la app esté cerrada.</span></div>
@@ -108,7 +108,7 @@
         // Con la app abierta: mostrar igual la notificación del sistema y avisar al sistema
         messaging.onMessage(p => {
           const n = p.notification || {}, d = p.data || {};
-          mostrarNotificacion(n.title || d.titulo || 'Control Documentario', n.body || d.cuerpo || '', d.tag);
+          mostrarNotificacion(n.title || d.titulo || 'El Chinito', n.body || d.cuerpo || '', d.tag);
           enviar({ cd: 'push', titulo: n.title || d.titulo, cuerpo: n.body || d.cuerpo });
         });
       }
@@ -141,7 +141,7 @@
       }
       if (Notification.permission === 'denied') {
         if (!forzar) return;
-        tx.textContent = 'Las notificaciones están bloqueadas. Actívelas en Ajustes del teléfono > Notificaciones > Docs Chinito.';
+        tx.textContent = 'Las notificaciones están bloqueadas. Actívelas en Ajustes del teléfono > Notificaciones > El Chinito.';
         ok.style.display = 'none'; p.classList.add('ver'); return;
       }
       if (Notification.permission === 'granted') { registrar(); return; }
@@ -193,4 +193,3 @@
   </script>
 </body>
 </html>
-
