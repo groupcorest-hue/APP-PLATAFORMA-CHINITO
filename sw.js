@@ -1,4 +1,4 @@
-/* Service worker de la app "Docs Chinito"
+/* Service worker de la app "El Chinito" (Plataforma Central)
    - Guarda la carcasa de la app para que abra al instante.
    - Recibe las notificaciones push (Firebase) aunque la app esté cerrada.
    Los datos siempre vienen en vivo desde Google Apps Script (no se cachean). */
@@ -27,7 +27,7 @@ if (self.CONFIG && self.CONFIG.FIREBASE) {
   messaging.onBackgroundMessage(p => {
     if (p.notification) return; // Firebase ya la muestra
     const d = p.data || {};
-    return self.registration.showNotification(d.titulo || 'Control Documentario', {
+    return self.registration.showNotification(d.titulo || 'El Chinito', {
       body: d.cuerpo || '', icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: d.tag || 'alerta',
       renotify: true, requireInteraction: true, vibrate: [250, 120, 250, 120, 400], data: { url: self.registration.scope }
     });
