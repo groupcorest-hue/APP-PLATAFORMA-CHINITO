@@ -4,7 +4,7 @@
 self.CONFIG = {
 
   // 1) URL de la aplicación web de Apps Script (termina en /exec)
-  APP_URL: 'https://script.google.com/macros/s/AKfycbwzHeM86H3V768A5GbVBHXZernvznYxflvL9vsfvgo29tOK0fuJ7UhaFPM6MFxteVOnQQ/exec',
+  APP_URL: 'https://script.google.com/macros/s/AKfycbz28fVH7LZHLYcue4oyaX-nLcJwtPLWanKYuTTtsc0eyAogtSTOJwZpMqXYcOHH7TFE/exec',
 
   // 2) Notificaciones con la app cerrada (Firebase). Déjelo en null si aún no lo configura.
   FIREBASE: {
